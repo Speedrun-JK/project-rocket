@@ -11,6 +11,7 @@ import * as K7 from './models37.js';
 import * as K8 from './models38.js';
 import * as K9 from './models39.js';
 import * as K10 from './models40.js';
+import * as W41 from './models41.js';
 
 const IG = 'https://www.instagram.com/project_rocket_/';
 const YTURL = 'https://www.youtube.com/@Gemerasy';
@@ -67,52 +68,20 @@ const controls = new OrbitControls(cam, canvas); controls.enableDamping = true; 
       float s = max(dot(d, sun), 0.); float az = max(dot(normalize(vec3(d.x,0.,d.z)), normalize(vec3(sun.x,0.,sun.z))), 0.);
       c += vec3(1.,.55,.25) * pow(az, 6.) * exp(-abs(h)*6.) * .45; c += vec3(1.,.78,.5) * pow(s, 20.) * .45 + vec3(1.,.95,.85) * smoothstep(.9994,.9997,s) * .9;
       gl_FragColor = vec4(c, 1.); }` });
-  S.add(new THREE.Mesh(new THREE.SphereGeometry(30000, 48, 24), skyMat()));
-  { const tmp = new THREE.Scene(); tmp.add(new THREE.Mesh(new THREE.SphereGeometry(30000, 32, 16), skyMat())); const gl = new THREE.Mesh(new THREE.PlaneGeometry(60000, 60000), new THREE.MeshBasicMaterial({ color: 0x6b5a48 })); gl.rotation.x = -Math.PI / 2; gl.position.y = -5; tmp.add(gl); S.environment = pm.fromScene(tmp, .04).texture; }
-  S.fog = new THREE.Fog(0xd9c7a8, 700, 7000);
-  const sun = new THREE.DirectionalLight(0xffd2a8, 4.2); sun.position.copy(sunDir).multiplyScalar(400); sun.castShadow = true; sun.shadow.mapSize.set(HIGH ? 4096 : MOBILE ? 1024 : 2048, HIGH ? 4096 : MOBILE ? 1024 : 2048);
+  S.background = new THREE.Color(0x000000); // Season 2: on the Moon
+  { const tmp = new THREE.Scene(); tmp.background = new THREE.Color(0x0a0b10); const gl = new THREE.Mesh(new THREE.PlaneGeometry(60000, 60000), new THREE.MeshBasicMaterial({ color: 0x55534e })); gl.rotation.x = -Math.PI / 2; gl.position.y = -5; tmp.add(gl); tmp.add(new THREE.Mesh(new THREE.SphereGeometry(30000, 16, 8), new THREE.MeshBasicMaterial({ color: 0x0c0e16, side: THREE.BackSide }))); S.environment = pm.fromScene(tmp, .04).texture; }
+  const sun = new THREE.DirectionalLight(0xfff6ea, 4.6); sun.position.copy(sunDir).multiplyScalar(400); sun.castShadow = true; sun.shadow.mapSize.set(HIGH ? 4096 : MOBILE ? 1024 : 2048, HIGH ? 4096 : MOBILE ? 1024 : 2048);
   { const c = sun.shadow.camera; c.left = -70; c.right = 70; c.top = 130; c.bottom = -20; c.near = 10; c.far = 1200; } sun.shadow.bias = -.0006; R.shadowMap.autoUpdate = false; R.shadowMap.needsUpdate = true; sun.shadow.normalBias = .06; S.add(sun, sun.target);
-  S.add(new THREE.HemisphereLight(0x9fb4e0, 0x6e6a48, 1.05));
-  { K6.addGround(S, [[-8, -4], [105, 0]], MOBILE ? { tex: 512, blades: 7000, seg: 90, trees: 140 } : { seg: 150, trees: 260 });
-    // square launch platform (everything around the rocket sits on it)
-    const PX = -8, PZ = -4, PH = 50; const ct = MD.M.concrete.map.clone(); ct.needsUpdate = true; ct.repeat.set(10, 10);
-    const pad = new THREE.Mesh(new THREE.BoxGeometry(PH * 2, .8, PH * 2), new THREE.MeshStandardMaterial({ map: ct, color: 0x9a948a, roughness: .9 })); pad.position.set(PX, .15, PZ); pad.receiveShadow = true; S.add(pad);
-    { const sc = document.createElement('canvas'); sc.width = 256; sc.height = 32; const g2 = sc.getContext('2d'); g2.fillStyle = '#ffc21a'; g2.fillRect(0, 0, 256, 32); g2.fillStyle = '#16181d'; for (let x = -32; x < 288; x += 32) { g2.beginPath(); g2.moveTo(x, 32); g2.lineTo(x + 16, 32); g2.lineTo(x + 32, 0); g2.lineTo(x + 16, 0); g2.fill(); }
-      const st = new THREE.CanvasTexture(sc); st.colorSpace = THREE.SRGBColorSpace; st.wrapS = THREE.RepeatWrapping; st.repeat.set(40, 1); const sm = new THREE.MeshStandardMaterial({ map: st, roughness: .7 });
-      for (const [x, z, w, d] of [[PX, PZ - PH, PH * 2 + .6, .6], [PX, PZ + PH, PH * 2 + .6, .6], [PX - PH, PZ, .6, PH * 2 + .6], [PX + PH, PZ, .6, PH * 2 + .6]]) { const e = new THREE.Mesh(new THREE.BoxGeometry(w, .9, d), sm); e.position.set(x, .2, z); if (d > w) { e.rotation.y = Math.PI / 2; e.geometry = new THREE.BoxGeometry(d, .9, w); } S.add(e); } }
-    { const lm = new THREE.MeshStandardMaterial({ color: 0xffc21a, roughness: .6, polygonOffset: true, polygonOffsetFactor: -6, polygonOffsetUnits: -6 }); const r = new THREE.Mesh(new THREE.RingGeometry(23, 23.8, 96), lm); r.rotation.x = -Math.PI / 2; r.position.y = .56; S.add(r);
-    }
-    // floodlight masts on the 4 corners, aimed at the rocket
-    { const pole = [], head = [], pnl = []; const glowM = new THREE.MeshStandardMaterial({ color: 0xfff6e0, emissive: 0xfff0d0, emissiveIntensity: 1.6 });
-      for (const [sx, sz] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) { const x = PX + sx * (PH - 5), z = PZ + sz * (PH - 5);
-        pole.push(MD.cylAt(x, 11, z, .32, .5, 22, 12), MD.cylAt(x, .9, z, 1.4, 1.6, .8, 16));
-        const a = Math.atan2(-x, -z); const hx = x + Math.sin(a) * .5, hz = z + Math.cos(a) * .5;
-        head.push(MD.boxAt(x, 21.6, z, 4.4, .25, .4, a), MD.boxAt(hx, 22.8, hz, 4.2, 2.2, .7, a));
-        for (let i = 0; i < 3; i++) for (let j = 0; j < 2; j++) { const ox = (i - 1) * 1.3, oy = 22.3 + j * 1.0; pnl.push(MD.boxAt(hx + Math.cos(a) * ox + Math.sin(a) * .37, oy, hz - Math.sin(a) * ox + Math.cos(a) * .37, 1.1, .8, .05, a)); } }
-      const pm = new THREE.Mesh(MD.merge(pole), MD.M.tower); pm.castShadow = true; S.add(pm); S.add(new THREE.Mesh(MD.merge(head), new THREE.MeshStandardMaterial({ color: 0x2a2e36, metalness: .6, roughness: .4 }))); S.add(new THREE.Mesh(MD.merge(pnl), glowM)); }
-    // two propellant tanks on saddles next to the tower, piped to the tower
-    { const tk = [], bands = [], sad = [], pipe = [];
-      for (const z of [22, 31]) { const c = new THREE.CapsuleGeometry(2.6, 13, 8, 32); c.rotateZ(Math.PI / 2); c.translate(-40, 3.5, z); tk.push(c);
-        for (const x of [-46, -34]) { sad.push(MD.boxAt(x, 1.4, z, 1.2, 2.2, 4.4)); bands.push(MD.cylAt(0, 0, 0, 2.66, 2.66, .5, 32, true).rotateZ(Math.PI / 2).translate(x + (x < -40 ? -2 : 2), 3.5, z)); }
-        pipe.push(MD.cylAt(0, 0, 0, .35, .35, 4, 12).rotateZ(Math.PI / 2).translate(-29.5, 1.2, z)); }
-      pipe.push(MD.cylAt(-27.5, 1.2, 13, .38, .38, 19, 12).rotateX(0)); { const g = MD.cylAt(0, 0, 0, .38, .38, 19, 12); g.rotateX(Math.PI / 2); g.translate(-27.5, 1.2, 17.5); pipe[pipe.length - 1] = g; }
-      const tm = new THREE.Mesh(MD.merge(tk), MD.M.tank); tm.castShadow = true; S.add(tm); S.add(new THREE.Mesh(MD.merge(bands), new THREE.MeshStandardMaterial({ color: 0xff7a1a, roughness: .45 })));
-      S.add(new THREE.Mesh(MD.merge(sad), new THREE.MeshStandardMaterial({ color: 0x3a3f48, metalness: .5, roughness: .5 }))); S.add(new THREE.Mesh(MD.merge(pipe), new THREE.MeshStandardMaterial({ color: 0xc9ced6, metalness: .9, roughness: .25 }))); }
-  }
+  S.add(new THREE.HemisphereLight(0x8fa0c8, 0x5a5854, .55));
+  W41.addMoonWorld(S, MOBILE ? { tex: 512, seg: 140, rocks: 160 } : {});
   setLoad(.5); await sleep(30);
-  const IG_ALT = 820; let ROCK = Z.makeRocket(); ROCK.position.y = 16.4 + IG_ALT; S.add(ROCK); let RU = ROCK.userData; const ROCK_IG = ROCK; RU.heroes.forEach(h => h.visible = false);
-  const MOUNT = Z.makeMount(); S.add(MOUNT);
-  const TOWER = MD.makeTower({ H: 104 }); TOWER.position.set(-30, 0, -8); TOWER.traverse(o => { if (o.isMesh) { o.castShadow = o.receiveShadow = true; } }); S.add(TOWER);
-  { const arm = new THREE.Mesh(MD.merge([MD.boxAt(-11, 96, -8, 22, 2.6, 3), MD.boxAt(-11, 97.6, -8, 22, .3, 3.2)]), MD.M.tower); arm.castShadow = true; S.add(arm); }
+  const IG_ALT = 0; let ROCK = Z.makeRocket(); ROCK.position.set(0, Z.RR * .7, 0); ROCK.rotation.set(-1.43, .22, .1); S.add(ROCK); let RU = ROCK.userData; const ROCK_IG = ROCK; RU.heroes.forEach(h => h.visible = false);
+  
   setLoad(.65); await sleep(30);
   // upgrades (Instagram rocket: all built; YouTube rocket starts clean)
   let IGF, SEC, BOOST, FLAPS, SHIELD, HUB, FOOD, GAR, ARC, CIN, DON, SOLAR, TUR, GEAR, LOUNGE, MC, POD, MED, NAV, YB, YF, DEF = () => {};
   // YouTube rocket right next to the Instagram one
-  const YTX = 105, YT_ALT = 1150; const ROCK_YT = Z.makeRocket(); ROCK_YT.position.set(YTX, 16.4 + YT_ALT, 0); ROCK_YT.userData.heroes.forEach(h => h.visible = false); S.add(ROCK_YT);
-  { const M2 = Z.makeMount(); M2.position.set(YTX, 0, 0); S.add(M2); const ct = MD.M.concrete.map.clone(); ct.needsUpdate = true; ct.repeat.set(8, 8);
-    const p2 = new THREE.Mesh(new THREE.BoxGeometry(84, .8, 84), new THREE.MeshStandardMaterial({ map: ct, color: 0x9a948a, roughness: .9 })); p2.position.set(YTX, .15, 0); p2.receiveShadow = true; S.add(p2);
-    const T2 = MD.makeTower({ H: 104 }); T2.position.set(YTX + 8, 0, -30); T2.rotation.y = -Math.PI / 2; T2.traverse(o => { if (o.isMesh) { o.castShadow = o.receiveShadow = true; } }); S.add(T2);
-    const arm2 = new THREE.Mesh(MD.merge([MD.boxAt(YTX + 8, 96, -19, 3, 2.6, 22), MD.boxAt(YTX + 8, 97.6, -19, 3.2, .3, 22)]), MD.M.tower); arm2.castShadow = true; S.add(arm2); }
+  const YTX = 105, YT_ALT = 0; const ROCK_YT = Z.makeRocket(); ROCK_YT.position.set(YTX, Z.RR * .7, 0); ROCK_YT.rotation.set(1.45, -.28, -.12); ROCK_YT.userData.heroes.forEach(h => h.visible = false); S.add(ROCK_YT);
   YB = X.addBoosters(ROCK_YT); YB.forEach(g => g.userData.b.userData.plume.userData.set(0, 0)); YF = K6.addFins(ROCK_YT); YF.set(1);
   const NOSE = K7.addNoseCone(ROCK_YT, 0xff0033); NOSE.set(1); const PODS = K7.addEscapePods(ROCK_YT, 0xff0033); PODS.set(1, 0);
   const YHUB = X.makeCaptainHub({ plate: X.captainPlate('@Miner-g6s'), copilot: true, coplate: K4.rolePlate('COPILOT', 'tin_loftagel', '#7fd6ff') }); YHUB.position.y = Z.Y_TOP + 2; ROCK_YT.add(YHUB);
@@ -164,10 +133,9 @@ const controls = new OrbitControls(cam, canvas); controls.enableDamping = true; 
   L5.addLivery(ROCK_IG, 'ig', { letters: false }); { const bb = L5.padBillboard('ig'); bb.position.set(-8, .55, 47); S.add(bb); }
   L5.addLivery(ROCK_YT, 'yt', { letters: true }); { const bb = L5.padBillboard('yt'); bb.position.set(YTX, .55, 45); S.add(bb); }
   ROCK_YT.userData.plume.userData.set(0, 0);
-  const LAB = {}; for (const [k, x] of [['ig', 0], ['yt', YTX]]) { const d = DAT[k], f = d.seats.filter(e => e[1] || e[3]).length; LAB[k] = L5.labelSprite(k, 'FULL · ON THE WAY TO THE MOON 🚀', 1.4); LAB[k].position.set(x, 128 + (k === 'yt' ? YT_ALT : IG_ALT), 0); S.add(LAB[k]); LAB[k].visible = k !== P; }
+  const LAB = {}; for (const [k, x] of [['ig', 0], ['yt', YTX]]) { const d = DAT[k], f = d.seats.filter(e => e[1] || e[3]).length; LAB[k] = L5.labelSprite(k, 'CRASHED ON THE MOON 💥', 1.4); LAB[k].position.copy((k === 'yt' ? ROCK_YT : ROCK_IG).localToWorld(new THREE.Vector3(0, 55, 0))).setY(42); S.add(LAB[k]); LAB[k].visible = k !== P; }
   S.add(new THREE.AmbientLight(0xfff0e0, .35));
-  const moonT = Z.moonTex(); const MOON = new THREE.Mesh(new THREE.SphereGeometry(420, 48, 24), new THREE.MeshStandardMaterial({ map: moonT, emissive: 0xffffff, emissiveMap: moonT, emissiveIntensity: .45, roughness: 1, fog: false }));
-  MOON.position.set(2600, 5200, -7400); S.add(MOON);
+  const IGBASE = W41.makeIGBase(); IGBASE.position.set(-125, 0, -55); IGBASE.rotation.y = .4; S.add(IGBASE); const YTBASE = W41.makeYTBase(); YTBASE.position.set(235, 0, -55); YTBASE.rotation.y = -.5; S.add(YTBASE); const WRK = [W41.addWreck(S, ROCK_IG, 1), W41.addWreck(S, ROCK_YT, 2)];
   setLoad(.8); await sleep(16);
   // ---------- phones: shrink big canvas textures so the tab doesn't run out of memory ----------
   if (MAXT < 8192) { const seen = new Set(); const shrink = (t) => { if (!t || seen.has(t)) return; seen.add(t); const im = t.image; if (!im || !im.width || !(im instanceof HTMLCanvasElement || im instanceof HTMLImageElement)) return;
@@ -239,8 +207,8 @@ const controls = new OrbitControls(cam, canvas); controls.enableDamping = true; 
     add(U.plume, Z.RR * .78, 85); YB.forEach(g => add(g.userData.b.userData.plume, 1.7, 32)); SONIC.list.forEach(g => add(g.userData.b.userData.PL, 2.3, 38)); }
   { const c = document.createElement('canvas'); c.width = 64; c.height = 512; const g = c.getContext('2d'); const gr = g.createLinearGradient(0, 0, 0, 512); gr.addColorStop(0, 'rgba(255,255,255,.0)'); gr.addColorStop(.06, 'rgba(255,250,240,.75)'); gr.addColorStop(.5, 'rgba(240,236,228,.45)'); gr.addColorStop(1, 'rgba(230,226,218,.12)'); g.fillStyle = gr; g.fillRect(0, 0, 64, 512);
     const t = new THREE.CanvasTexture(c); const H = YT_ALT - 60; const trail = new THREE.Mesh(new THREE.CylinderGeometry(7, 34, H, 32, 1, true), new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false, side: THREE.DoubleSide, fog: true }));
-    trail.position.set(YTX, H / 2 + 2, 0); S.add(trail);
-    const H2 = IG_ALT - 60; const trail2 = new THREE.Mesh(new THREE.CylinderGeometry(7, 34, H2, 32, 1, true), trail.material); trail2.position.set(0, H2 / 2 + 2, 0); S.add(trail2); }
+    trail.position.set(YTX, H / 2 + 2, 0);
+    const H2 = IG_ALT - 60; const trail2 = new THREE.Mesh(new THREE.CylinderGeometry(7, 34, H2, 32, 1, true), trail.material); trail2.position.set(0, H2 / 2 + 2, 0); }
   const IVP = []; { const U = ROCK_IG.userData; const add = (old, r, len) => { const p = K10.makeVPlume(r, len); p.position.copy(old.position); old.parent.add(p); IVP.push(p); };
     add(U.plume, Z.RR * .78, 85); BOOST.forEach(g => add(g.userData.b.userData.plume, 1.7, 32)); }
   // highlight marker
@@ -252,25 +220,25 @@ const controls = new OrbitControls(cam, canvas); controls.enableDamping = true; 
   const arrow = new THREE.Mesh(new THREE.ConeGeometry(.16, .34, 16), new THREE.MeshStandardMaterial({ color: 0xff8a2a, emissive: 0xff6a10, emissiveIntensity: .8 })); arrow.rotation.x = Math.PI; MK.add(arrow);
 
   // ---------- stats ----------
-  function applyStats() { $('stEp').textContent = 'EP. ' + data.episode; $('stSeats').textContent = filled.toLocaleString() + ' / 5,000'; $('barSeats').style.width = (filled / 50) + '%';
+  function applyStats() { $('stEp').textContent = 'S2 · EP4'; $('stSeats').textContent = filled.toLocaleString() + ' / 5,000'; $('barSeats').style.width = (filled / 50) + '%';
   $('stFuel').textContent = data.fuel.toLocaleString() + ' L'; $('barFuel').style.width = Math.min(100, Math.max(1, data.fuel / 3840)) + '%';
   } applyStats();
   for (const L of [PL.ig, PL.yt]) L.RU.setFuel(Math.min(1, Math.max(.0006, L.data.fuel / 384000)));
 
   // ---------- camera tour + fly ----------
   let mode = 'tour', fly = null, sel = null; let T0 = performance.now();
-  const tourPose = (t) => { const a = .35 + t * .06; const oth = PL[OTHER].ROCK.position, ox = ROCK.position.x * .72 + oth.x * .28, oz = ROCK.position.z * .72 + oth.z * .28; const hy = ROCK.position.y - 16.4; return { p: new THREE.Vector3(ox + 175 * Math.sin(a), hy + 50 + 10 * Math.sin(t * .2), oz + 175 * Math.cos(a)), g: new THREE.Vector3(ox, hy + 56, oz) }; };
+  const tourPose = (t) => { const a = .35 + t * .06; const c1 = ROCK.localToWorld(new THREE.Vector3(0, 55, 0)), oth = PL[OTHER].ROCK.localToWorld(new THREE.Vector3(0, 55, 0)), ox = c1.x * .72 + oth.x * .28, oz = c1.z * .72 + oth.z * .28; const hy = -36; return { p: new THREE.Vector3(ox + 175 * Math.sin(a), hy + 50 + 10 * Math.sin(t * .2), oz + 175 * Math.cos(a)), g: new THREE.Vector3(ox, hy + 56, oz) }; };
   { const p = tourPose(0); cam.position.copy(p.p); controls.target.copy(p.g); }
   controls.addEventListener('start', () => { if (mode === 'tour') mode = 'free'; });
   const ease = (x) => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
   function flyTo(p, g, dur = 1.8) { fly = { p0: cam.position.clone(), g0: controls.target.clone(), p1: p, g1: g, t0: performance.now(), d: dur * 1000 }; mode = 'fly'; controls.enabled = false; }
-  function seatView(n) { const i = n - 1, s = RU.layout[i]; const [pp] = RU.base[i]; const W = new THREE.Vector3(pp.x + ROCK.position.x, pp.y + ROCK.position.y, pp.z + ROCK.position.z); const o = new THREE.Vector3(Math.sin(s.a), 0, Math.cos(s.a));
+  function seatView(n) { const i = n - 1, s = RU.layout[i]; const [pp] = RU.base[i]; const W = pp.clone(); const o = new THREE.Vector3(Math.sin(s.a), 0, Math.cos(s.a));
     const aa = Math.atan2(Math.sin(s.a), Math.cos(s.a)); const inCut = Math.abs(aa) < Z.CUT / 2 - .06 && s.r > 8.5;
     let P, G; if (inCut) { P = W.clone().addScaledVector(o, 4.4).add(new THREE.Vector3(0, 2.6, 0)); G = W.clone().add(new THREE.Vector3(0, 1.1, 0)); }
     else if (s.r > 8.5) { P = W.clone().addScaledVector(o, -1.8).add(new THREE.Vector3(0, 2.5, 0)); G = W.clone().add(new THREE.Vector3(0, .95, 0)); }
     else { const d = Math.min(2.0, 9.25 - s.r); P = W.clone().addScaledVector(o, d).add(new THREE.Vector3(0, 2.6, 0)); G = W.clone().add(new THREE.Vector3(0, 1.15, 0)); }
     if (innerWidth / innerHeight < .8) G.y += .55;
-    return { P, G, W }; }
+    ROCK.updateMatrixWorld(); return { P: ROCK.localToWorld(P), G: ROCK.localToWorld(G), W: ROCK.localToWorld(W) }; }
   function select(n) { $('ucard').classList.add('hidden'); if (sel) paintSeats(); sel = n; const i = n - 1; const ring0 = RU.layout[i];
     const [pp, qq] = RU.base[i]; MK.position.copy(pp); MK.quaternion.copy(qq); MK.visible = true; const g = GOLD.has(n); ringM.color.set(g ? 0xffd23a : 0xff8a2a); arrow.material.color.set(g ? 0xffd23a : 0xff8a2a);
     const v = seatView(n); flyTo(v.P, v.G, 2.2);
@@ -406,7 +374,7 @@ const controls = new OrbitControls(cam, canvas); controls.enableDamping = true; 
   S.updateMatrixWorld(true); const GL = []; for (const L of [PL.ig, PL.yt]) L.ROCK.children.forEach(g => { let n = 0; g.traverse(o => { if (o.isMesh) n++; }); if (n < 12) return; const b = new THREE.Box3().setFromObject(g); const sp = b.getBoundingSphere(new THREE.Sphere()); GL.push({ g, sp }); });
   const lv = new THREE.Vector3();
   function lod(t) { if ((lod.n = (lod.n || 0) + 1) % 4) return;
-    for (const s of SLOD) { lv.set(s.L.ROCK.position.x, s.L.ROCK.position.y + 44, s.L.ROCK.position.z); const near = HIGH || cam.position.distanceTo(lv) < 130; if (near !== s.near) { s.near = near; s.parts.forEach(p => { p.m.geometry = near ? p.hi : p.lo; }); s.parts[0].m.visible = near; } }
+    for (const s of SLOD) { s.L.ROCK.localToWorld(lv.set(0, 44, 0)); const near = HIGH || cam.position.distanceTo(lv) < 130; if (near !== s.near) { s.near = near; s.parts.forEach(p => { p.m.geometry = near ? p.hi : p.lo; }); s.parts[0].m.visible = near; } }
     for (const o of GL) { const d = cam.position.distanceTo(o.sp.center); o.g.visible = HIGH || d < o.sp.radius * 2.2 || o.sp.radius / d > .03; } }
   // ---------- loop ----------
   const tagEl = $('tag'), tmpV = new THREE.Vector3(); const clock = new THREE.Clock();
@@ -420,8 +388,8 @@ const controls = new OrbitControls(cam, canvas); controls.enableDamping = true; 
       const mid = fly.p0.clone().lerp(fly.p1, e); const lift = Math.sin(Math.PI * e) * Math.min(25, fly.p0.distanceTo(fly.p1) * .15); mid.y += lift;
       cam.position.copy(mid); controls.target.copy(fly.g0.clone().lerp(fly.g1, e));
       if (k >= 1) { mode = fly.after || 'free'; fly = null; controls.enabled = true; } }
-    { YVP.forEach((p, i) => p.userData.set(1, t + i * .7, .4)); IVP.forEach((p, i) => p.userData.set(1, t + i * .9, .4)); SUPB.fire(1, t, .4); } wasd(); controls.update(); updatePlates(PL[P]); R.render(S, cam);
-    if (sel && mode !== 'tour') { const [pp] = RU.base[sel - 1]; tmpV.set(pp.x + ROCK.position.x, pp.y + ROCK.position.y + 2.3, pp.z + ROCK.position.z).project(cam); const vis = tmpV.z < 1 && Math.abs(tmpV.x) < 1.05 && Math.abs(tmpV.y) < 1.05;
+    { YVP.forEach((p, i) => p.userData.set(0, t)); IVP.forEach((p, i) => p.userData.set(0, t)); SUPB.fire(0, t, 0); IGBASE.userData.tick(t); WRK.forEach(f => f(t)); } wasd(); controls.update(); updatePlates(PL[P]); R.render(S, cam);
+    if (sel && mode !== 'tour') { const [pp] = RU.base[sel - 1]; ROCK.localToWorld(tmpV.set(pp.x, pp.y + 2.3, pp.z)).project(cam); const vis = tmpV.z < 1 && Math.abs(tmpV.x) < 1.05 && Math.abs(tmpV.y) < 1.05;
       tagEl.classList.toggle('hidden', !vis); tagEl.style.left = ((tmpV.x + 1) / 2 * innerWidth) + 'px'; tagEl.style.top = ((1 - tmpV.y) / 2 * innerHeight) + 'px'; } else tagEl.classList.add('hidden');
     $('home').classList.toggle('hidden', mode === 'tour' || (fly && fly.after === 'tour'));
     requestAnimationFrame(loop); }
