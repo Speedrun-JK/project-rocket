@@ -2,94 +2,46 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<base href="/rocket/">
+<script>/* old rocket links (/?u=name, /?seat=12, /?p=yt) live in the archive now */ if (location.pathname === '/') { const q = new URLSearchParams(location.search); if (q.has('u') || q.has('seat') || (q.has('p') && !q.has('n'))) location.replace('/rocket/' + location.search); }</script>
+<base href="/city/">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
-<title>Find Your Seat · Build a Rocket to the Moon 🚀</title>
-<meta name="description" content="Every follower of BigBrain_Explainer gets a seat on the rocket to the Moon. Search your username and find your seat in 3D.">
-<meta property="og:title" content="Find your seat on the rocket 🚀">
-<meta property="og:description" content="5,000 seats. One is yours. Search your username and see it in 3D.">
-<meta name="theme-color" content="#0b0f1a">
+<title>Moon City · Find your house</title>
+<meta name="description" content="Every subscriber has a house on the Moon. Find your name and build yours.">
+<meta property="og:title" content="Moon City · Find your house">
+<meta property="og:description" content="Every subscriber has a house on the Moon. Find your name and build yours.">
+<meta name="theme-color" content="#070b10">
+<link rel="icon" href="/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="./style.css">
-<script type="importmap">{"imports":{"three":"./js/lib/three.module.js","three/addons/":"./js/lib/addons/"}}</script>
+<script type="importmap">{"imports":{"three":"./lib/three.module.js","three/addons/":"./lib/addons/"}}</script>
 </head>
 <body>
 <canvas id="c"></canvas>
+<div id="labels" aria-hidden="true"></div>
 
-<div id="loader">
-  <div class="stars"></div><div class="stars s2"></div>
-  <div class="ld-moon"></div>
-  <div class="ld-glow"></div>
-  <div class="ld-ship">
-    <svg viewBox="0 0 120 220" width="96" height="176" aria-hidden="true">
-      <defs><linearGradient id="hb" x1="0" x2="1"><stop offset="0" stop-color="#cfd5df"/><stop offset=".45" stop-color="#ffffff"/><stop offset="1" stop-color="#aeb6c4"/></linearGradient>
-      <linearGradient id="fl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3b0"/><stop offset=".4" stop-color="#ffb23a"/><stop offset="1" stop-color="#ff5a10" stop-opacity="0"/></linearGradient></defs>
-      <path class="flame" d="M44 168 Q60 230 76 168 Z" fill="url(#fl)"/><g class="puffs"><circle cx="50" cy="200" r="8"/><circle cx="70" cy="204" r="7"/><circle cx="60" cy="210" r="9"/></g>
-      <path d="M60 6 C82 30 88 70 86 120 L86 160 L34 160 L34 120 C32 70 38 30 60 6 Z" fill="url(#hb)"/>
-      <path d="M34 120 L14 158 L14 170 L34 160 Z M86 120 L106 158 L106 170 L86 160 Z" fill="#ff7a1a"/>
-      <rect x="34" y="62" width="52" height="7" fill="#ff7a1a"/><rect x="34" y="140" width="52" height="5" fill="#1d2230"/>
-      <circle cx="60" cy="92" r="13" fill="#1d2230"/><circle cx="60" cy="92" r="9" fill="#ffb36a"/>
-      <rect x="42" y="160" width="36" height="10" rx="3" fill="#2a2e38"/>
-    </svg>
+<div id="loader"><div class="ld-t">MOON CITY</div><div class="ld-bar"><i id="ldfill"></i></div><div id="ldtext" class="ld-s">Turning on the lights</div></div>
+
+<header id="top"><h1>MOON CITY</h1><p id="count"></p></header>
+<a id="back" href="/rocket/">Archive</a>
+
+<nav id="places" aria-label="Places"></nav>
+
+<section id="panel">
+  <form id="find" autocomplete="off">
+    <label for="q" id="ql">Type your name to find your house</label>
+    <div class="row"><input id="q" type="text" maxlength="31" placeholder="@yourname" autocapitalize="off" autocorrect="off" spellcheck="false"><button type="submit">Find</button></div>
+    <div id="sugg"></div>
+    <button id="add" type="button">+ Add my house</button>
+  </form>
+  <div id="card" hidden>
+    <button id="x" aria-label="Close" type="button">✕</button>
+    <div id="cSide"></div><div id="cName"></div><p id="cText"></p>
+    <div id="cBtns"></div>
   </div>
-  <div class="ld-title">BUILD A ROCKET<br><span>TO THE MOON</span></div>
-  <div id="ldstats" class="ld-stats">Episode 3 · fueling up…</div>
-  <div class="ld-track"><span class="ld-e">🌍</span><div class="ld-bar"><i id="ldfill"></i><em id="ldrk">🚀</em></div><span class="ld-m">🌕</span></div>
-  <div class="ld-row"><span id="ldstep">Welding the hull…</span><b id="ldpct">0%</b></div>
-  <div class="ld-tip">Tip: search your @username to find your seat</div>
-</div></div>
-
-<header id="top">
-  <div class="brand"><span class="b1">BUILD A ROCKET</span><span class="b2">TO THE MOON</span></div>
-  <div class="stats">
-    <div class="stat"><b id="stEp">EP. 2</b></div>
-    <div class="stat"><span>SEATS</span><b id="stSeats">0 / 5,000</b><div class="bar"><i id="barSeats" style="background:#ff8a2a"></i></div></div>
-    <div class="stat"><span>FUEL</span><b id="stFuel">0 L</b><div class="bar"><i id="barFuel" style="background:#3fd0ff"></i></div></div>
-  </div>
-  <div id="plat"><a data-p="ig" href="./">📸 INSTAGRAM</a><a data-p="yt" href="?p=yt">▶ YOUTUBE</a></div>
-</header>
-
-<div id="searchWrap">
-  <div id="search">
-    <span class="ic">🔎</span>
-    <input id="q" type="text" placeholder="Find your seat — type your @username" autocomplete="off" autocapitalize="off" spellcheck="false">
-    <button id="go">FIND</button>
-  </div>
-  <div id="seatSearch"><span>SEAT #</span><input id="qn" type="number" inputmode="numeric" min="1" max="5000" placeholder="0001"><button id="gon">GO</button></div>
-  <div id="sugg"></div>
-</div>
-
-<div id="card" class="hidden">
-  <button id="cardX" aria-label="close">✕</button>
-  <div class="c-top"><span id="cGold" class="gold hidden">★ GOLDEN SEAT ★</span></div>
-  <div class="c-user" id="cUser">@user</div>
-  <div class="c-row"><div><span>SEAT</span><b id="cSeat">#0001</b></div><div><span>DECK</span><b id="cDeck">1</b></div><div><span>RING</span><b id="cRing">1</b></div></div>
-  <div class="c-btns"><button id="share">🔗 SHARE MY SEAT</button><button id="tour">🚀 VIEW ROCKET</button></div>
-</div>
-
-<div id="ucard" class="hidden">
-  <button id="ucardX" aria-label="close">✕</button>
-  <div class="u-t" id="uName">UPGRADE</div>
-  <div class="u-s">IDEA BY</div>
-  <div class="u-by" id="uBy"></div>
-  <div class="u-f">Comment your idea — the next upgrade could be yours!</div>
-</div>
-<div id="notfound" class="hidden">
-  <div class="nf-t">NOT ON BOARD YET 😢</div>
-  <div class="nf-s">Follow <a id="igLink2" target="_blank" rel="noopener">@project_rocket_</a> to get your seat in the next episode!</div>
-</div>
-
-<div id="tag" class="hidden"></div>
-<button id="home" class="hidden" aria-label="Back to the full rocket view"><i>🏠</i><span> HOME</span></button>
-
-<footer id="foot">
-  <a class="island city" href="/city/" aria-label="Moon City: find your house"><i>🌕</i><span>MOON CITY: FIND YOUR HOUSE</span></a>
-  <a id="igLink" class="ig" target="_blank" rel="noopener" aria-label="Follow on Instagram"><i>+</i><span>FOLLOW = YOUR SEAT</span></a>
-  <button id="gfx" class="island" aria-label="Switch graphics quality"><i>⚙️</i><span>GRAPHICS: LOW</span></button>
-  <a class="island" href="/island/" aria-label="BigBrain Island"><i>🧠</i><span>BigBrain Island</span></a>
-</footer>
-<div id="toast" class="hidden"></div>
-<script type="module" src="./js/app.js"></script>
+</section>
+<div id="toast" role="status"></div>
+<noscript>Moon City needs JavaScript.</noscript>
+<script type="module" src="./js/main.js"></script>
 </body>
 </html>

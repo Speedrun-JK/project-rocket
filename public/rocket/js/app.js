@@ -28,7 +28,7 @@ const setLoad = (k) => { ldT = Math.max(ldT, k); };
 const sleep = (ms) => new Promise(r => setTimeout(r, ms));
 const NF0 = document.querySelector('#notfound .nf-s').innerHTML, IGB0 = document.querySelector('.ig span').textContent;
 function applyLinks() { document.documentElement.dataset.plat = P; const nf = document.querySelector('#notfound .nf-s');
-  if (YT) { $('igLink').href = YTURL; nf.innerHTML = 'Subscribe and <b>comment under the latest YouTube episode</b> to get your name on a seat!'; document.querySelector('.ig span').textContent = 'SUBSCRIBE = YOUR SEAT'; }
+  if (YT) { $('igLink').href = YTURL; nf.innerHTML = 'The rockets are in the archive now. <a href="/">Get your house in Moon City</a>.'; document.querySelector('.ig span').textContent = 'SUBSCRIBE'; }
   else { nf.innerHTML = NF0; $('igLink').href = $('igLink2').href = IG; document.querySelector('.ig span').textContent = IGB0; }
   document.querySelectorAll('#plat a').forEach(a => a.classList.toggle('on', a.dataset.p === P)); }
 applyLinks();

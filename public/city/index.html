@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>/* old rocket links (/?u=name, /?seat=12, /?p=yt) live in the archive now */ if (location.pathname === '/') { const q = new URLSearchParams(location.search); if (q.has('u') || q.has('seat') || (q.has('p') && !q.has('n'))) location.replace('/rocket/' + location.search); }</script>
 <base href="/city/">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <title>Moon City · Find your house</title>
@@ -22,7 +23,7 @@
 <div id="loader"><div class="ld-t">MOON CITY</div><div class="ld-bar"><i id="ldfill"></i></div><div id="ldtext" class="ld-s">Turning on the lights</div></div>
 
 <header id="top"><h1>MOON CITY</h1><p id="count"></p></header>
-<a id="back" href="/">Rockets</a>
+<a id="back" href="/rocket/">Archive</a>
 
 <nav id="places" aria-label="Places"></nav>
 
