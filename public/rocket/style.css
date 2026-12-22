@@ -181,3 +181,8 @@ canvas#c { position: fixed; inset: 0; width: 100%; height: 100%; display: block;
 
 #gfx { cursor: pointer; margin-left: auto; margin-right: 8px; }
 #gfx.on { border-color: #3dff8a; color: #8affb8; }
+
+/* Moon City button */
+.island.city { background: #f2f4f6; color: #0b1016; }
+@media (max-width: 700px) { .island.city { position: fixed; left: 50%; bottom: calc(max(12px, env(safe-area-inset-bottom)) + 66px); transform: translateX(-50%); width: auto; height: 44px; padding: 0 16px; border-radius: 12px; gap: 8px; font-size: 13px; white-space: nowrap; } .island.city span { display: inline; } }
+body:has(#sugg:not(:empty)) .island.city, body:has(#card:not(.hidden)) .island.city, body:has(#ucard:not(.hidden)) .island.city, body:has(#notfound:not(.hidden)) .island.city { visibility: hidden; }

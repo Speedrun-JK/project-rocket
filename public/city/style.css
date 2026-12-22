@@ -1,0 +1,45 @@
+:root { --bg: rgba(9, 13, 18, .84); --line: rgba(255, 255, 255, .14); --yt: #ff4438; --ig: #ff5cc0; --ink: #f2f4f6; --dim: #a9b2bb; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+[hidden] { display: none !important; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #070b10; color: var(--ink); font: 400 15px/1.45 Inter, system-ui, sans-serif; }
+#c { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+button, input { font: inherit; color: inherit; }
+button:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+#loader { position: fixed; inset: 0; z-index: 40; background: #070b10; display: grid; place-content: center; justify-items: center; gap: 14px; transition: opacity .9s; }
+#loader.done { opacity: 0; pointer-events: none; }
+.ld-t { font: 400 54px/1 Anton, Impact, sans-serif; }
+.ld-bar { width: 220px; height: 3px; background: #222a32; } .ld-bar i { display: block; height: 100%; width: 0; background: #ffbf73; transition: width .3s; }
+.ld-s { color: var(--dim); }
+#top { position: fixed; left: max(18px, env(safe-area-inset-left)); top: max(14px, env(safe-area-inset-top)); pointer-events: none; text-shadow: 0 1px 10px rgba(0, 0, 0, .7); }
+#top h1 { margin: 0; font: 400 32px/1 Anton, Impact, sans-serif; } #top p { margin: 5px 0 0; color: #d5dbe0; font-size: 14px; }
+#back { position: fixed; right: max(16px, env(safe-area-inset-right)); top: max(14px, env(safe-area-inset-top)); padding: 10px 14px; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; color: inherit; text-decoration: none; font-weight: 600; font-size: 14px; }
+#panel { position: fixed; left: 50%; bottom: max(16px, env(safe-area-inset-bottom)); transform: translateX(-50%); width: min(440px, calc(100vw - 24px)); z-index: 10; }
+#find, #card { background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 14px; position: relative; }
+#find label { display: block; font-weight: 600; margin-bottom: 9px; }
+.row { display: flex; gap: 8px; }
+#q { flex: 1; min-width: 0; height: 46px; padding: 0 13px; background: #131a21; border: 1px solid var(--line); border-radius: 8px; font-size: 16px; }
+#find button[type=submit], .main { height: 46px; padding: 0 20px; border: 0; border-radius: 8px; background: #f2f4f6; color: #0b1016; font-weight: 700; cursor: pointer; }
+#sugg { display: grid; gap: 2px; max-height: 232px; overflow: auto; } #sugg:not(:empty) { margin-top: 8px; }
+#sugg button { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; padding: 6px 10px; background: none; border: 0; border-radius: 7px; text-align: left; cursor: pointer; } #sugg button:hover, #sugg button:focus-visible { background: #1b242d; }
+#sugg b { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } #sugg span { margin-left: auto; color: var(--dim); font-size: 13px; white-space: nowrap; }
+.dot { width: 9px; height: 9px; border-radius: 50%; flex: none; } .yt { background: var(--yt); } .ig { background: var(--ig); }
+#sugg p { margin: 4px 2px 6px; color: var(--dim); }
+#x { position: absolute; right: 6px; top: 6px; width: 44px; height: 44px; background: none; border: 0; cursor: pointer; color: var(--dim); }
+#cSide { font-size: 13px; font-weight: 600; color: var(--dim); padding-right: 40px; } #cName { font: 400 28px/1.15 Anton, Impact, sans-serif; margin: 3px 40px 4px 0; overflow-wrap: anywhere; }
+#cText { margin: 0; color: #d5dbe0; } #cBtns { display: flex; flex-wrap: wrap; gap: 8px; } #cBtns:not(:empty) { margin-top: 12px; }
+#cBtns .main { flex: 1 1 auto; } .sub { height: 46px; padding: 0 16px; background: none; border: 1px solid var(--line); border-radius: 8px; font-weight: 600; cursor: pointer; flex: 1 1 auto; }
+#places { position: fixed; right: max(16px, env(safe-area-inset-right)); top: max(16px, env(safe-area-inset-top)); width: 178px; padding: 6px; display: grid; gap: 2px; background: var(--bg); border: 1px solid var(--line); border-radius: 12px; }
+#places button, #places a { display: flex; align-items: center; gap: 11px; height: 42px; padding: 0 11px; background: none; border: 0; border-radius: 8px; color: #d5dbe0; font-size: 14px; font-weight: 600; text-decoration: none; white-space: nowrap; cursor: pointer; }
+#places svg { width: 19px; height: 19px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; opacity: .8; }
+#places button:hover, #places a:hover { background: #1b242d; color: #fff; } #places [aria-current] { background: #f2f4f6 !important; color: #0b1016 !important; }
+#places a { margin-top: 5px; position: relative; } #places a::before { content: ''; position: absolute; left: 6px; right: 6px; top: -4px; height: 1px; background: var(--line); }
+#back { display: none; }
+#add { width: 100%; height: 44px; margin-top: 8px; background: none; border: 1px solid var(--line); border-radius: 8px; font-weight: 600; cursor: pointer; } #add:hover { background: #1b242d; }
+.adding button[type=submit] { display: none; }
+#labels { position: fixed; inset: 0; overflow: hidden; pointer-events: none; }
+#labels div { position: absolute; left: 0; top: 0; padding: 3px 8px; background: rgba(9, 13, 18, .78); border-radius: 5px; font-size: 12px; font-weight: 600; white-space: nowrap; will-change: transform; }
+#labels .big { font-size: 15px; padding: 5px 11px; background: #f2f4f6; color: #0b1016; }
+#toast { position: fixed; left: 50%; top: 84px; transform: translateX(-50%); max-width: calc(100vw - 32px); background: #f2f4f6; color: #0b1016; padding: 10px 16px; border-radius: 8px; font-weight: 600; opacity: 0; transition: opacity .25s; pointer-events: none; } #toast.on { opacity: 1; }
+body.building #places, body.building #back, body.building #panel { opacity: 0; pointer-events: none; } #places, #back, #panel { transition: opacity .4s; }
+@media (max-width: 640px) { #back { display: block; } #places { left: 0; right: 0; top: auto; bottom: calc(max(16px, env(safe-area-inset-bottom)) + var(--ph, 170px) + 10px); width: auto; padding: 0 12px; gap: 6px; display: flex; overflow-x: auto; scrollbar-width: none; background: none; border: 0; border-radius: 0; } #places button { flex: none; height: 42px; padding: 0 13px 0 11px; gap: 8px; background: var(--bg); border: 1px solid var(--line); } #places a { display: none; } #top h1 { font-size: 27px; } #toast { top: 76px; } }
+@media (prefers-reduced-motion: reduce) { #loader, #panel, #places { transition: none; } }

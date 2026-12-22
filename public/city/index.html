@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<base href="/city/">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>Moon City · Find your house</title>
+<meta name="description" content="Every subscriber has a house on the Moon. Find your name and build yours.">
+<meta property="og:title" content="Moon City · Find your house">
+<meta property="og:description" content="Every subscriber has a house on the Moon. Find your name and build yours.">
+<meta name="theme-color" content="#070b10">
+<link rel="icon" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./style.css">
+<script type="importmap">{"imports":{"three":"./lib/three.module.js","three/addons/":"./lib/addons/"}}</script>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="labels" aria-hidden="true"></div>
+
+<div id="loader"><div class="ld-t">MOON CITY</div><div class="ld-bar"><i id="ldfill"></i></div><div id="ldtext" class="ld-s">Turning on the lights</div></div>
+
+<header id="top"><h1>MOON CITY</h1><p id="count"></p></header>
+<a id="back" href="/">Rockets</a>
+
+<nav id="places" aria-label="Places"></nav>
+
+<section id="panel">
+  <form id="find" autocomplete="off">
+    <label for="q" id="ql">Type your name to find your house</label>
+    <div class="row"><input id="q" type="text" maxlength="31" placeholder="@yourname" autocapitalize="off" autocorrect="off" spellcheck="false"><button type="submit">Find</button></div>
+    <div id="sugg"></div>
+    <button id="add" type="button">+ Add my house</button>
+  </form>
+  <div id="card" hidden>
+    <button id="x" aria-label="Close" type="button">✕</button>
+    <div id="cSide"></div><div id="cName"></div><p id="cText"></p>
+    <div id="cBtns"></div>
+  </div>
+</section>
+<div id="toast" role="status"></div>
+<noscript>Moon City needs JavaScript.</noscript>
+<script type="module" src="./js/main.js"></script>
+</body>
+</html>
