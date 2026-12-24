@@ -17,7 +17,7 @@ export const PLACES = [
   { id: 'lot1', name: 'Empty lot', lot: 11, a: 27, r: 124, text: 'Something new will stand here.', cam: [6, 12, 30], look: [0, 3, 0] },
   { id: 'lot2', name: 'Empty lot', lot: 11, a: -27, r: 124, text: 'Something new will stand here.', cam: [-6, 12, 30], look: [0, 3, 0] },
 ];
-function hospital(k) { const { bx, rb, cy, to, M, door, dish, mast, solar, tank, rail, plants, D, P } = k; const RED = { c: 0xc4141a, e: .9, m: 0, r: .5 }, W = { c: 0xe4e7ea, m: .08, r: .45 }, G = { c: 0x9fd0ff, e: 1.0, m: .2, r: .12 };
+function hospital(k) { const { bx, rb, cy, to, M, door, dish, mast, solar, tank, rail, plants, D, P } = k; const RED = { c: 0xc4141a, e: .9, m: 0, r: .5 }, W = { c: 0xe4e7ea, m: .05, r: .5, t: 1 }, G = { c: 0x9fd0ff, e: 1.0, m: 0, r: .06, t: -2 };
   rb(38, .3, 26, .08, M.pad, 0, .15, 0);
   rb(16, 11, 11, .2, W, 0, 5.8, -4); rb(10, 7.4, 13, .2, W, -12, 4, -3); rb(10, 7.4, 13, .2, W, 12, 4, -3); // main block and two wings
   for (const [x, w, z, n, y0] of [[0, 14.6, 1.5, 3, 3.9], [-12, 8.6, 3.5, 2, 2.3], [12, 8.6, 3.5, 2, 2.3]]) for (let i = 0; i < n; i++) { const y = y0 + i * 3.1 + (n === 3 ? .2 : 0); if (n === 3 && i === 1) { bx(3.6, 1.7, .1, G, -5.4, y, z + .02); bx(3.6, 1.7, .1, G, 5.4, y, z + .02); continue; } bx(w, 1.7, .1, G, x, y, z + .02); const m = Math.round(w / 1.2); for (let j = 0; j <= m; j++) bx(.1, 1.8, .18, M.dark, x + (j / m - .5) * w, y, z + .04); }
