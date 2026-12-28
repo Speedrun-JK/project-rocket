@@ -3,8 +3,8 @@
 // 2) give it either `glb` (a file in /models) or `make` (built from the pieces in houses.js)
 import { build } from './houses.js';
 export const PLACES = [
-  { id: 'brothers', name: 'The Brothers', chip: 1, a: 180, out: 170, far: 1, put: { beast0: [[0, -60, 0, 12]], beast1: [[-165, 30, .24, 11]], beast2: [[165, 30, -.24, 11]] }, text: 'All three come on December 31 at midnight. Every like sends one more robot.', cam: [34, 62, 560], look: [34, 56, 116], camP: [22, 100, 1010], lookP: [22, 58, 200] },
-  { id: 'army', name: 'Robot Army', chip: 1, a: 27, r: 124, make: parade, put: { bot0: [], bot1: [[-2.6, 6.6, 0, 1.35]], bot2: [[2.6, 6.6, 0, 1.35]] }, text: 'One like, one robot. An idea by @william_shakespeare-philosphy.', cam: [9, 7.5, 21], look: [.6, 1.2, 0], camP: [10, 11, 33], lookP: [0, 0, 0] },
+  { id: 'battle', name: 'Battlefield', chip: 1, a: 180, out: 0, text: 'The three brothers come on December 31 at midnight. Type your name to see your robot.', cam: [0, 60, 0], look: [0, 40, -100] },
+  { id: 'army', name: 'Robot Square', a: 27, r: 124, make: parade, put: { bot0: [], bot1: [[-2.6, 6.6, 0, 1.35]], bot2: [[2.6, 6.6, 0, 1.35]] }, text: 'One like, one robot. An idea by @william_shakespeare-philosphy.', cam: [9, 7.5, 21], look: [.6, 1.2, 0], camP: [10, 11, 33], lookP: [0, 0, 0] },
   { id: 'god', name: 'The God', chip: 1, glb: ['god'], a: 0, r: 0, y: 3, s: 1.25, rot: 0, text: 'Both crews paid for him together. An idea by @Keramlaxx.', cam: [32, 20, 76], look: [2, 34, 0] },
   { id: 'street', name: 'Main Street', chip: 1, glb: ['streetA', 'streetB'], x: 0, z: 190, y: .03, s: 1, rot: 0, text: 'The first street the two crews built after the peace.', cam: [0, 7, 58], look: [0, 12, -40] },
   { id: 'hospital', name: 'Hospital', chip: 1, make: hospital, a: 180, r: 104, s: 1, text: 'Free for everyone in the city.', cam: [26, 17, 46], look: [0, 7, 0] },
