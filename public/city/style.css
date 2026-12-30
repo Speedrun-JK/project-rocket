@@ -38,6 +38,8 @@ button:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid 
 .adding button[type=submit] { display: none; }
 #labels { position: fixed; inset: 0; overflow: hidden; pointer-events: none; }
 #labels div { position: absolute; left: 0; top: 0; padding: 3px 8px; background: rgba(9, 13, 18, .78); border-radius: 5px; font-size: 12px; font-weight: 600; white-space: nowrap; will-change: transform; }
+#labels i { display: block; font-style: normal; font-weight: 500; font-size: .86em; color: #ffc35a; text-align: center; }
+#labels .big i { color: #8a5200; }
 #labels .big { font-size: 15px; padding: 5px 11px; background: #f2f4f6; color: #0b1016; }
 #toast { position: fixed; left: 50%; top: 84px; transform: translateX(-50%); max-width: calc(100vw - 32px); background: #f2f4f6; color: #0b1016; padding: 10px 16px; border-radius: 8px; font-weight: 600; opacity: 0; transition: opacity .25s; pointer-events: none; } #toast.on { opacity: 1; }
 body.building #places, body.building #back, body.building #panel { opacity: 0; pointer-events: none; } #places, #back, #panel { transition: opacity .4s; }
