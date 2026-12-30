@@ -60,7 +60,7 @@ export async function makeBattle(X) {
   // the fighters at the front come from the first rows: people whose comment got the most likes
   const pick = (n, f) => { const L = []; for (const b of BOTS) { if (L.length >= n) break; if (!b.job && f(b)) { b.job = 1; L.push(b); } } return L; };
   const FLY_ = pick(PHONE ? 8 : 14, b => b.bk === 'wings' || b.bk === 'jetpack'), MEL = pick(PHONE ? 18 : 30, b => !GUNS.has(b.w)), GUN = pick(PHONE ? 16 : 26, b => GUNS.has(b.w) && b.w !== 'flamethrower');
-  const U0 = 78, COLS = 92, DX = 6.7, DZ = 8.2, ARMY = BOTS.filter(b => !b.job), ROWS = Math.ceil(ARMY.length / COLS), U1 = U0 + ROWS * DZ, FR = U1 + 70, MU = FR + 150; // army from U0 to U1, the fight at FR, the monsters at MU
+  const U0 = 78, COLS = 118, DX = 6.7, DZ = 8.2, ARMY = BOTS.filter(b => !b.job), ROWS = Math.ceil(ARMY.length / COLS), U1 = U0 + ROWS * DZ, FR = U1 + 70, MU = FR + 150; // army from U0 to U1, the fight at FR, the monsters at MU
   const xs = Array.from({ length: COLS }, (_, i) => { const k = i - (COLS - 1) / 2; return k * DX + Math.sign(k) * Math.floor(Math.abs(k) / 15.4) * 9 + Math.sign(k) * 4; }).sort((a, b) => Math.abs(a) - Math.abs(b));
   ARMY.forEach((H, i) => { const r = Math.floor(i / COLS), h = H.h; H.row = r + 1; H.x = xs[i % COLS] + ((h >>> 4) % 100 / 100 - .5) * 1.0; H.z = Z(U1 - r * DZ + ((h >>> 12) % 100 / 100 - .5) * 1.4); H.ry = PI + ((h >>> 7) % 100 / 100 - .5) * .22; const k = (h >>> 16) % 100; clip(H, k < 16 ? 'cheer' : k < 40 ? 'guard' : 'idle', .85 + (h >>> 20) % 30 / 100); });
   const place = (H, y) => { H.y = y ?? HEIGHT(H.x, H.z); H.m.makeRotationY(H.ry).scale(V3(H.s, H.s, H.s)).setPosition(H.x, H.y, H.z); };
@@ -167,7 +167,7 @@ export async function makeBattle(X) {
   const WARM = []; { const seen = new Set(); for (const H of BOTS) { const k = ['R' + H.w, 'L' + H.l, 'b' + H.bk, 'h' + H.hd].filter(q => !seen.has(q)); if (k.length) { k.forEach(q => seen.add(q)); WARM.push(H); } } }
   function warm() { if (!WARM.length || LIST.length || HERO) return; const H = WARM.pop(); ARM.fill(WARM.length ? [[H, ZERO, 0], [H, ZERO, 1], [H, ZERO, 2]] : []); dirty = true; }
   function tick(dt, T, busy) { U.uT.value = T; lastT += dt; const near_ = cam.position.z < -RMAX * .35 || cam.position.y > 400; if (near_ !== on) { on = near_; bolt.visible = flash.visible = smoke.visible = on; if (!on) { MOV.fill([]); plate.visible = false; SL.visible = false; } } lod(); if (on) { movers(T, dt); effects(T); for (const H of GIANT) if (H.giant === 'tank' || H.giant === 'duck') { const p = H.giant === 'tank' ? 2.6 : 1.7, u = ((T / p + H.ph) % 1) * p, k = Math.exp(-u * 4) * Math.min(1, u / .05); H.G.position.y = H.y + .25 * Math.sin(T * 1.3); H.G.rotation.set(-.05 * k, H.ry + .02 * Math.sin(T * .7), 0, 'YXZ'); } } else if (HERO) movers(T, dt); if (!on) warm(); labels(dt, busy || !on); }
-  const box = (x, z) => Math.abs(x) < 420 && z < 0 && -z < RMAX + MU + 30;
+  const box = (x, z) => Math.abs(x) < 460 && z < 0 && -z < RMAX + MU + 30;
   const view = () => innerHeight > innerWidth ? [V3(30, 74, Z(FR - 190)), V3(0, 44, Z(MU))] : [V3(64, 73, Z(FR - 215)), V3(0, 44, Z(MU))];
   return { GRP, view, BOTS, GIANT, POOL, search, real, about, where, out, back, tap, tick, giants, box, hero: () => HERO, count: BOTS.length + HEROES.length, U: { U0, U1, FR, MU }, list: () => LIST, stats: () => ({ near: LIST.length, chunks: CHK.length, rows: ROWS }), dirty: () => { dirty = true; }, COL, PAL };
 }

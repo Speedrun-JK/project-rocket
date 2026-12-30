@@ -3,7 +3,7 @@
 // 2) give it either `glb` (a file in /models) or `make` (built from the pieces in houses.js)
 import { build } from './houses.js';
 export const PLACES = [
-  { id: 'battle', name: 'Battlefield', chip: 1, a: 180, out: 0, text: 'The three brothers come on December 31 at midnight. Type your name to see your robot.', cam: [0, 60, 0], look: [0, 40, -100] },
+  { id: 'battle', name: 'Battlefield', chip: 1, a: 180, out: 0, text: 'The three brothers are coming. Type your name to see your robot.', cam: [0, 60, 0], look: [0, 40, -100] },
   { id: 'army', name: 'Robot Square', a: 27, r: 124, make: parade, put: { bot0: [], bot1: [[-2.6, 6.6, 0, 1.35]], bot2: [[2.6, 6.6, 0, 1.35]] }, text: 'One like, one robot. An idea by @william_shakespeare-philosphy.', cam: [9, 7.5, 21], look: [.6, 1.2, 0], camP: [10, 11, 33], lookP: [0, 0, 0] },
   { id: 'god', name: 'The God', chip: 1, glb: ['god'], a: 0, r: 0, y: 3, s: 1.25, rot: 0, text: 'Both crews paid for him together. An idea by @Keramlaxx.', cam: [32, 20, 76], look: [2, 34, 0] },
   { id: 'street', name: 'Main Street', chip: 1, glb: ['streetA', 'streetB'], x: 0, z: 190, y: .03, s: 1, rot: 0, text: 'The first street the two crews built after the peace.', cam: [0, 7, 58], look: [0, 12, -40] },
