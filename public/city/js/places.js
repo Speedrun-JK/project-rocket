@@ -3,7 +3,7 @@
 // 2) give it either `glb` (a file in /models) or `make` (built from the pieces in houses.js)
 import { build } from './houses.js';
 export const PLACES = [
-  { id: 'battle', name: 'Battlefield', chip: 1, a: 180, out: 0, text: 'The three brothers are coming. Type your name to see your robot.', cam: [0, 60, 0], look: [0, 40, -100] },
+  { id: 'battle', name: 'Battlefield', chip: 1, a: 180, out: 0, text: 'We won. One brother is left, on his knees. TRUST or DESTROY? You decide in the comments. Type your name to see your robot.', cam: [0, 60, 0], look: [0, 40, -100] },
   { id: 'army', name: 'Robot Square', a: 27, r: 124, make: parade, put: { bot0: [], bot1: [[-2.6, 6.6, 0, 1.35]], bot2: [[2.6, 6.6, 0, 1.35]] }, text: 'One like, one robot. An idea by @william_shakespeare-philosphy.', cam: [9, 7.5, 21], look: [.6, 1.2, 0], camP: [10, 11, 33], lookP: [0, 0, 0] },
   { id: 'god', name: 'The God', chip: 1, glb: ['god'], a: 0, r: 0, y: 3, s: 1.25, rot: 0, text: 'Both crews paid for him together. An idea by @Keramlaxx.', cam: [32, 20, 76], look: [2, 34, 0] },
   { id: 'street', name: 'Main Street', chip: 1, glb: ['streetA', 'streetB'], x: 0, z: 190, y: .03, s: 1, rot: 0, text: 'The first street the two crews built after the peace.', cam: [0, 7, 58], look: [0, 12, -40] },
@@ -14,9 +14,9 @@ export const PLACES = [
   { id: 'robot', name: 'Giant Robot', chip: 1, glb: ['robot'], a: 86, r: 100, y: .5, s: 1, pad: 9, text: 'Built by YouTube in the war. Switched off now.', cam: [12, 9, 27], look: [0, 8, 0] },
   { id: 'mech', name: 'Battle Mech', glb: ['mech'], a: -86, r: 100, y: .5, s: 1, pad: 9, text: 'Built by Instagram in the war. Switched off now.', cam: [-12, 9, 27], look: [0, 8, 0] },
   { id: 'gz', name: 'Mecha Godzilla', chip: 1, glb: ['gz'], a: 116, r: 104, y: .5, s: 1, pad: 15, text: 'Rebuilt as a monument.', cam: [18, 9, 32], look: [0, 9, -4] },
-  { id: 'war', name: 'War Machine', glb: ['warmachine'], a: -116, r: 102, y: .5, s: 1.3, pad: 11, text: 'It has not fired since the peace.', cam: [-13, 7, 22], look: [0, 4, 0] },
-  { id: 'jetY', name: 'YouTube Jet', glb: ['jet0'], a: 142, r: 104, y: 1.9, s: 1.1, pad: 11, text: 'It flew in the last battle.', cam: [12, 6, 20], look: [0, 2, 0] },
-  { id: 'jetI', name: 'Instagram Jet', glb: ['jet1'], a: -142, r: 104, y: 1.9, s: 1.1, pad: 11, text: 'It flew in the last battle.', cam: [-12, 6, 20], look: [0, 2, 0] },
+  { id: 'war', name: 'War Machine', glb: ['warmachine'], a: -116, r: 102, y: .5, s: 1.3, pad: 11, text: 'Built in the war. It has not fired since the two crews made peace.', cam: [-13, 7, 22], look: [0, 4, 0] },
+  { id: 'jetY', name: 'YouTube Jet', glb: ['jet0'], a: 142, r: 104, y: 1.9, s: 1.1, pad: 11, text: 'It flew in the war between the two crews.', cam: [12, 6, 20], look: [0, 2, 0] },
+  { id: 'jetI', name: 'Instagram Jet', glb: ['jet1'], a: -142, r: 104, y: 1.9, s: 1.1, pad: 11, text: 'It flew in the war between the two crews.', cam: [-12, 6, 20], look: [0, 2, 0] },
 ];
 function hospital(k) { const { bx, rb, cy, to, M, door, dish, mast, solar, tank, rail, plants, D, P } = k; const RED = { c: 0xc4141a, e: .9, m: 0, r: .5 }, W = { c: 0xe4e7ea, m: .05, r: .5, t: 1 }, G = { c: 0x9fd0ff, e: 1.0, m: 0, r: .06, t: -2 };
   rb(38, .3, 26, .08, M.pad, 0, .15, 0);
